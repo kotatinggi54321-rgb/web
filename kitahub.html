@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitaHub｜大家的交流空间</title>
+<style>
+:root{--blue:#1877f2;--bg:#f0f2f5;--text:#1c1e21;--muted:#65676b;--line:#e4e6eb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,"Microsoft YaHei",sans-serif}
+header{height:62px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 3px #0001;display:flex;align-items:center;padding:0 max(16px,calc((100% - 1200px)/2));gap:18px}
+.logo{font-size:22px;font-weight:800;color:var(--blue);white-space:nowrap}.search{background:var(--bg);border:0;border-radius:22px;padding:12px 16px;width:min(300px,35vw);font-size:14px;outline:none}
+nav{display:flex;gap:8px;margin:auto}nav button,.iconbtn{border:0;background:transparent;padding:10px 18px;border-radius:9px;color:var(--muted);font-size:20px;cursor:pointer}nav button.active,nav button:hover{color:var(--blue);background:#eaf3ff}
+.wrap{max-width:1180px;margin:22px auto;display:grid;grid-template-columns:230px minmax(0,620px) 260px;gap:22px;padding:0 14px}
+.card{background:var(--card);border-radius:12px;box-shadow:0 1px 2px #0001;margin-bottom:16px;overflow:hidden}
+.side{position:sticky;top:82px;align-self:start}.sideitem{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:9px;font-weight:600}.sideitem span:first-child{font-size:21px;width:28px;text-align:center}.sideitem:hover{background:#e4e6eb}
+.profile{padding:18px;text-align:center}.avatar{width:54px;height:54px;border-radius:50%;background:#dbeafe;display:inline-grid;place-items:center;font-size:26px}.profile h3{margin:8px 0 3px}.muted{color:var(--muted);font-size:13px}
+.composer{padding:16px}.compose-top{display:flex;gap:10px;align-items:center}.compose-top input{flex:1;border:0;background:var(--bg);padding:13px 16px;border-radius:24px;font-size:15px;outline:none}.compose-actions{display:flex;border-top:1px solid var(--line);margin-top:14px;padding-top:10px;gap:8px}.compose-actions button{flex:1;border:0;background:white;padding:10px 5px;border-radius:8px;color:var(--muted);font-weight:600;cursor:pointer}.compose-actions button:hover{background:var(--bg)}
+.post{padding:16px}.posthead{display:flex;align-items:center;gap:10px}.posthead .avatar{width:42px;height:42px;font-size:21px}.postname{font-weight:700}.posttime{font-size:12px;color:var(--muted);margin-top:3px}.more{margin-left:auto;border:0;background:white;font-size:22px;color:var(--muted);cursor:pointer}.posttext{line-height:1.55;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}.postimg{width:100%;max-height:430px;object-fit:contain;background:#f5f6f7;border-radius:8px}.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:10px 0;border-bottom:1px solid var(--line)}.postbuttons{display:flex;gap:5px;padding-top:7px}.postbuttons button{flex:1;border:0;background:white;padding:10px 4px;border-radius:8px;color:var(--muted);font-weight:600;cursor:pointer}.postbuttons button:hover{background:var(--bg)}.postbuttons .liked{color:var(--blue)}
+.comments{margin-top:10px}.comment{background:var(--bg);border-radius:14px;padding:9px 12px;margin:7px 0;font-size:13px}.comment strong{margin-right:7px}.commentform{display:flex;gap:7px;margin-top:9px}.commentform input{flex:1;min-width:0;border:0;background:var(--bg);padding:11px 13px;border-radius:20px;outline:none}.commentform button,.primary{border:0;background:var(--blue);color:#fff;border-radius:20px;padding:9px 15px;font-weight:700;cursor:pointer}
+.rightbox{padding:16px}.rightbox h3{font-size:16px;margin:0 0 13px}.suggest{display:flex;align-items:center;gap:10px;margin:12px 0}.suggest .avatar{width:38px;height:38px;font-size:18px}.suggest button{margin-left:auto;border:0;background:#e7f3ff;color:var(--blue);border-radius:7px;padding:7px 10px;font-weight:700;cursor:pointer}
+.notice{font-size:12px;line-height:1.5;color:var(--muted);padding:12px 15px}.empty{text-align:center;padding:35px;color:var(--muted)}
+.modalback{display:none;position:fixed;inset:0;background:#0007;z-index:10;align-items:center;justify-content:center;padding:16px}.modal{background:white;border-radius:14px;width:min(460px,100%);padding:20px}.modal h2{margin:0 0 16px}.modal input,.modal textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:7px 0;font:inherit}.modal textarea{min-height:115px;resize:vertical}.modalrow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.secondary{border:0;background:#e4e6eb;padding:10px 16px;border-radius:20px;cursor:pointer}
+footer{color:var(--muted);font-size:12px;line-height:1.6;padding:8px}
+@media(max-width:900px){.wrap{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}
+@media(max-width:620px){header{padding:0 10px;gap:8px}.logo{font-size:17px}.search{width:100px;padding:10px}nav{gap:0}nav button{padding:9px;font-size:18px}.wrap{display:block;margin:12px auto;padding:0 9px}.left{display:none}.right{display:none}.post,.composer{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🇲🇾 KitaHub</div>
+  <input class="search" id="search" placeholder="搜索动态..." aria-label="搜索动态">
+  <nav>
+    <button class="active" title="首页" onclick="showFeed()">⌂</button>
+    <button title="朋友" onclick="showFriends()">♧</button>
+    <button title="个人资料" onclick="showProfile()">👤</button>
+  </nav>
+  <button class="iconbtn" title="清除本机数据" onclick="clearData()">⋯</button>
+</header>
+
+<div class="wrap">
+  <aside class="left side">
+    <div class="card profile">
+      <div class="avatar">😊</div>
+      <h3 id="sideName">我的主页</h3>
+      <div class="muted">欢迎来到 KitaHub</div>
+    </div>
+    <div class="sideitem" onclick="showFeed()"><span>🏠</span>首页动态</div>
+    <div class="sideitem" onclick="showFriends()"><span>👥</span>朋友</div>
+    <div class="sideitem" onclick="showProfile()"><span>👤</span>个人资料</div>
+    <div class="sideitem" onclick="openComposer()"><span>✍️</span>发布动态</div>
+  </aside>
+
+  <main>
+    <section class="card composer">
+      <div class="compose-top">
+        <div class="avatar">😊</div>
+        <input id="quickPost" placeholder="有什么新鲜事想分享？" onclick="openComposer()">
+      </div>
+      <div class="compose-actions">
+        <button onclick="openComposer()">📝 发布文字</button>
+        <button onclick="openComposer(true)">🖼️ 添加照片</button>
+      </div>
+    </section>
+    <div id="feed"></div>
+  </main>
+
+  <aside class="right side">
+    <div class="card rightbox">
+      <h3>🌏 KitaHub 社区</h3>
+      <div class="muted">大家一起分享生活、交流资讯、认识新朋友。</div>
+      <div class="suggest"><div class="avatar">🇲🇾</div><div><b>KitaHub</b><div class="muted">社区主页</div></div></div>
+    </div>
+    <div class="card notice">
+      <b>使用提示</b><br>
+      KitaHub 是 HTML 前端体验版。动态和评论保存在当前设备的浏览器中；清除浏览器数据或更换设备后可能无法看到。要让不同用户注册、登录并互相看到内容，需要连接在线数据库和用户认证服务。
+    </div>
+  </aside>
+</div>
+
+<div class="modalback" id="postModal">
+ <div class="modal">
+  <h2>发布动态</h2>
+  <input id="author" placeholder="你的昵称（例如：Ali）" maxlength="30">
+  <textarea id="postText" placeholder="分享你的想法、生活或马来西亚的新鲜事..."></textarea>
+  <input id="photo" type="file" accept="image/*">
+  <div class="modalrow"><button class="secondary" onclick="closeComposer()">取消</button><button class="primary" onclick="publish()">发布</button></div>
+ </div>
+</div>
+
+<script>
+const KEY='malaysiaFriendsPosts_v1';
+let posts=JSON.parse(localStorage.getItem(KEY)||'null')||[
+ {id:1,name:'Malaysia Friends',text:'欢迎来到 KitaHub！🇲🇾\\n在这里分享生活、照片和有趣的事情，认识来自马来西亚各地的新朋友。',time:Date.now(),likes:0,liked:false,comments:[],photo:''},
+ {id:2,name:'社区小编',text:'你来自马来西亚哪个州？欢迎在下面留言打个招呼！😊',time:Date.now()-3600000,likes:2,liked:false,comments:[],photo:''}
+];
+let currentView='feed';
+function save(){localStorage.setItem(KEY,JSON.stringify(posts))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ago(t){let m=Math.max(1,Math.floor((Date.now()-t)/60000));if(m<60)return m+' 分钟前';let h=Math.floor(m/60);if(h<24)return h+' 小时前';return Math.floor(h/24)+' 天前'}
+function render(list=posts){
+ const root=document.getElementById('feed');
+ if(!list.length){root.innerHTML='<div class="card empty">没有找到相关动态。</div>';return}
+ root.innerHTML=list.slice().sort((a,b)=>b.time-a.time).map(p=>`
+ <article class="card post">
+  <div class="posthead"><div class="avatar">${p.name==='Malaysia Friends'?'🇲🇾':'😊'}</div><div><div class="postname">${escapeHTML(p.name)}</div><div class="posttime">${ago(p.time)} · 🌐</div></div><button class="more" onclick="deletePost(${p.id})" title="删除">···</button></div>
+  ${p.text?`<div class="posttext">${escapeHTML(p.text)}</div>`:''}
+  ${p.photo?`<img class="postimg" src="${p.photo}" alt="动态照片">`:''}
+  <div class="stats"><span>👍 ${p.likes||0} 个赞</span><span>${(p.comments||[]).length} 条评论</span></div>
+  <div class="postbuttons"><button class="${p.liked?'liked':''}" onclick="likePost(${p.id})">${p.liked?'👍 已赞':'👍 赞'}</button><button onclick="document.getElementById('comment-${p.id}').focus()">💬 评论</button><button onclick="sharePost(${p.id})">↗ 分享</button></div>
+  <div class="comments">${(p.comments||[]).map(c=>`<div class="comment"><strong>${escapeHTML(c.name)}</strong>${escapeHTML(c.text)}</div>`).join('')}
+   <div class="commentform"><input id="comment-${p.id}" placeholder="写下评论..." maxlength="300"><button onclick="addComment(${p.id})">发送</button></div>
+  </div>
+ </article>`).join('');
+}
+function openComposer(withPhoto=false){document.getElementById('postModal').style.display='flex';if(withPhoto)document.getElementById('photo').click()}
+function closeComposer(){document.getElementById('postModal').style.display='none'}
+function publish(){
+ const name=document.getElementById('author').value.trim()||'访客';
+ const text=document.getElementById('postText').value.trim();
+ const file=document.getElementById('photo').files[0];
+ if(!text&&!file){alert('请写一点内容或选择一张照片。');return}
+ const add=photo=>{posts.unshift({id:Date.now(),name,text,time:Date.now(),likes:0,liked:false,comments:[],photo:photo||''});save();render();closeComposer();document.getElementById('postText').value='';document.getElementById('photo').value='';document.getElementById('quickPost').value='';document.getElementById('sideName').textContent=name};
+ if(file){if(file.size>3*1024*1024){alert('照片请小于 3MB，以免浏览器储存空间不足。');return}const r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(file)}else add('');
+}
+function likePost(id){let p=posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));save();render()}
+function addComment(id){let p=posts.find(x=>x.id===id),el=document.getElementById('comment-'+id),text=el.value.trim();if(!text)return;p.comments.push({name:document.getElementById('author').value.trim()||'访客',text});save();render()}
+function deletePost(id){if(!confirm('确定删除这条动态吗？'))return;posts=posts.filter(p=>p.id!==id);save();render()}
+function sharePost(id){let p=posts.find(x=>x.id===id);let txt=p.name+'：'+p.text;if(navigator.share)navigator.share({title:'KitaHub',text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>alert('动态内容已复制。'))}else alert(txt)}
+function showFeed(){currentView='feed';render();document.getElementById('search').value=''}
+function showFriends(){currentView='friends';document.getElementById('feed').innerHTML='<div class="card empty"><div style="font-size:42px">👥</div><h3>朋友功能</h3>这是展示页面。连接用户数据库后，就能搜索会员和添加朋友。</div>'}
+function showProfile(){currentView='profile';document.getElementById('feed').innerHTML='<div class="card empty"><div style="font-size:42px">👤</div><h3>个人资料</h3>发布动态时输入昵称，即可在动态中显示你的名字。完整个人主页和头像上传功能可在后续版本加入。</div>'}
+function clearData(){if(confirm('确定清除本浏览器保存的所有动态和评论吗？此操作不能撤销。')){localStorage.removeItem(KEY);posts=[];render()}}
+document.getElementById('search').addEventListener('input',e=>{if(currentView!=='feed')showFeed();let q=e.target.value.toLowerCase();render(posts.filter(p=>(p.text+' '+p.name).toLowerCase().includes(q)))});
+document.getElementById('postModal').addEventListener('click',e=>{if(e.target.id==='postModal')closeComposer()});
+render();
+</script>
+</body>
+</html>
